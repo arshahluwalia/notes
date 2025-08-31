@@ -43,6 +43,27 @@
             background-color: #218838;
         }
     </style>
+    <!-- save notes to local storage and display them below -->
+    <script>
+        // Get references to the DOM elements
+        const noteInput = document.getElementById('noteInput');
+        const saveButton = document.getElementById('saveButton');
+
+        // Load saved notes from local storage
+        window.onload = function() {
+            const savedNote = localStorage.getItem('note');
+            if (savedNote) {
+                noteInput.value = savedNote;
+            }
+        };
+
+        // Save note to local storage on button click
+        saveButton.onclick = function() {
+            const note = noteInput.value;
+            localStorage.setItem('note', note);
+            alert('Note saved!');
+        };
+    </script>
 </head>
 <body>
     <!-- create a simple UI layout with a title, textarea input, and a Save button -->
