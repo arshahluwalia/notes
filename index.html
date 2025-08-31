@@ -42,27 +42,93 @@
         button:hover {
             background-color: #218838;
         }
+
+        /* Add styles for notes list */
+        .note-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+
+        .note-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .note-text {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            padding: 5px 10px;
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
     </style>
     <!-- save notes to local storage and display them below -->
     <script>
-        // Get references to the DOM elements
-        const noteInput = document.getElementById('noteInput');
-        const saveButton = document.getElementById('saveButton');
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            const noteInput = document.getElementById('noteInput');
+            const saveButton = document.getElementById('saveButton');
+            const notesContainer = document.getElementById('notesContainer');
 
-        // Load saved notes from local storage
-        window.onload = function() {
-            const savedNote = localStorage.getItem('note');
-            if (savedNote) {
-                noteInput.value = savedNote;
+            // Load saved notes from local storage
+            function loadNotes() {
+                const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+                notesContainer.innerHTML = '';
+                notes.forEach((note, index) => {
+                    const noteElement = createNoteElement(note, index);
+                    notesContainer.appendChild(noteElement);
+                });
             }
-        };
 
-        // Save note to local storage on button click
-        saveButton.onclick = function() {
-            const note = noteInput.value;
-            localStorage.setItem('note', note);
-            alert('Note saved!');
-        };
+            // Create HTML element for a note
+            function createNoteElement(noteText, index) {
+                const div = document.createElement('div');
+                div.className = 'note-item';
+                div.innerHTML = `
+                    <div class="note-text">${noteText}</div>
+                    <button class="delete-btn" onclick="deleteNote(${index})">Delete</button>
+                `;
+                return div;
+            }
+
+            // Save note
+            saveButton.onclick = function() {
+                const noteText = noteInput.value.trim();
+                if (!noteText) return;
+
+                const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+                notes.push(noteText);
+                localStorage.setItem('notes', JSON.stringify(notes));
+                
+                noteInput.value = '';
+                loadNotes();
+            };
+
+            // Delete note function (needs to be global)
+            window.deleteNote = function(index) {
+                const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+                notes.splice(index, 1);
+                localStorage.setItem('notes', JSON.stringify(notes));
+                loadNotes();
+            };
+
+            // Initial load
+            loadNotes();
+        });
     </script>
 </head>
 <body>
@@ -71,6 +137,6 @@
     <textarea id="noteInput" rows="10" cols="30" placeholder="Write your note here..."></textarea>
     <br>
     <button id="saveButton">Save</button>
-
+    <div id="notesContainer" class="note-container"></div>
 </body>
 </html>
