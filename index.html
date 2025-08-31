@@ -65,6 +65,23 @@
             transform: translateY(0);
         }
 
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
+        }
+
         .note-container {
             width: 100%;
             max-width: 600px;
@@ -126,16 +143,24 @@
         // Wait for DOM to load
         document.addEventListener('DOMContentLoaded', function() {
             const noteInput = document.getElementById('noteInput');
+            const searchInput = document.getElementById('searchInput');
             const saveButton = document.getElementById('saveButton');
             const notesContainer = document.getElementById('notesContainer');
 
-            // Load saved notes from local storage
-            function loadNotes() {
+            // Add search functionality
+            searchInput.addEventListener('input', function(e) {
+                loadNotes(e.target.value);
+            });
+
+            // Load and filter notes based on search term
+            function loadNotes(searchTerm = '') {
                 const notes = JSON.parse(localStorage.getItem('notes') || '[]');
                 notesContainer.innerHTML = '';
                 notes.forEach((note, index) => {
-                    const noteElement = createNoteElement(note, index);
-                    notesContainer.appendChild(noteElement);
+                    if (note.toLowerCase().includes(searchTerm.toLowerCase())) {
+                        const noteElement = createNoteElement(note, index);
+                        notesContainer.appendChild(noteElement);
+                    }
                 });
             }
 
@@ -177,8 +202,9 @@
     </script>
 </head>
 <body>
-    <!-- create a simple UI layout with a title, textarea input, and a Save button -->
+    <!-- create a simple UI layout with a title, search bar, textarea input, and a Save button -->
     <h1>Notes App</h1>
+    <input type="text" id="searchInput" placeholder="Search notes..." class="search-input">
     <textarea id="noteInput" rows="10" cols="30" placeholder="Write your note here..."></textarea>
     <br>
     <button id="saveButton">Save</button>
