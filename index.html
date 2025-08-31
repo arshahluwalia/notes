@@ -16,12 +16,13 @@
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            color: #2d3748;
+            color: black;
             line-height: 1.6;
+            backdrop-filter: blur(5px);
         }
 
         h1 {
-            color: #1a202c;
+            color: #0e411d;
             font-weight: 600;
             font-size: 2.5rem;
             margin: 2rem 0;
@@ -31,7 +32,7 @@
             width: 100%;
             max-width: 600px;
             padding: 1rem;
-            border: 2px solid #e2e8f0;
+            border: 2px solid white;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
             font-size: 1rem;
@@ -42,7 +43,7 @@
 
         textarea:focus {
             outline: none;
-            border-color: #4299e1;
+            border-color: white;
             box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
         }
 
@@ -51,7 +52,7 @@
             padding: 0.75rem 1.5rem;
             border: none;
             border-radius: 6px;
-            background-color: #4299e1;
+            background-color: #4d7836;
             color: white;
             cursor: pointer;
             font-weight: 500;
@@ -60,7 +61,7 @@
         }
 
         button:hover {
-            background-color: #3182ce;
+            background-color: #213317;
             transform: translateY(-1px);
         }
 
@@ -73,7 +74,7 @@
             max-width: 600px;
             padding: 0.75rem;
             margin-bottom: 1rem;
-            border: 2px solid #e2e8f0;
+            border: 2px solid white;
             border-radius: 8px;
             font-size: 1rem;
             transition: all 0.3s ease;
@@ -81,7 +82,7 @@
 
         .search-input:focus {
             outline: none;
-            border-color: #4299e1;
+            border-color: white;
             box-shadow: 0 4px 12px rgba(66, 153, 225, 0.15);
         }
 
@@ -100,7 +101,7 @@
             margin: 1rem 0;
             background-color: white;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid white;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
@@ -117,14 +118,14 @@
         }
 
         .delete-btn {
-            background-color: #f56565;
+            background-color: #8d2222;
             padding: 0.5rem 1rem;
             margin: 0;
             font-size: 0.875rem;
         }
 
         .delete-btn:hover {
-            background-color: #e53e3e;
+            background-color: #490a0a;
         }
 
         @media (max-width: 640px) {
@@ -141,21 +142,17 @@
             }
         }
     </style>
-    <!-- save notes to local storage and display them below -->
     <script>
-        // Wait for DOM to load
         document.addEventListener('DOMContentLoaded', function() {
             const noteInput = document.getElementById('noteInput');
             const searchInput = document.getElementById('searchInput');
             const saveButton = document.getElementById('saveButton');
             const notesContainer = document.getElementById('notesContainer');
 
-            // Add search functionality
             searchInput.addEventListener('input', function(e) {
                 loadNotes(e.target.value);
             });
 
-            // Load and filter notes based on search term
             function loadNotes(searchTerm = '') {
                 const notes = JSON.parse(localStorage.getItem('notes') || '[]');
                 notesContainer.innerHTML = '';
@@ -167,7 +164,6 @@
                 });
             }
 
-            // Create HTML element for a note
             function createNoteElement(noteText, index) {
                 const div = document.createElement('div');
                 div.className = 'note-item';
@@ -178,7 +174,6 @@
                 return div;
             }
 
-            // Save note
             saveButton.onclick = function() {
                 const noteText = noteInput.value.trim();
                 if (!noteText) return;
@@ -191,7 +186,6 @@
                 loadNotes();
             };
 
-            // Delete note function (needs to be global)
             window.deleteNote = function(index) {
                 const notes = JSON.parse(localStorage.getItem('notes') || '[]');
                 notes.splice(index, 1);
@@ -199,13 +193,11 @@
                 loadNotes();
             };
 
-            // Initial load
             loadNotes();
         });
     </script>
 </head>
 <body>
-    <!-- create a simple UI layout with a title, search bar, textarea input, and a Save button -->
     <h1>Notes App</h1>
     <input type="text" id="searchInput" placeholder="Search notes..." class="search-input">
     <textarea id="noteInput" rows="10" cols="30" placeholder="Write your note here..."></textarea>
